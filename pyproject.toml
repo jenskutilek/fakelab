@@ -22,7 +22,7 @@ requires-python = ">=3.13"
 dependencies = [
   "booleanOperations >= 0.10.0",  # For remove overlap and autohint
   "fakelab_menucommands >= 1.0.0",
-  "vfblib >= 0.12.2, < 0.13.0",  # Could be made optional for a leaner test framework
+  "vfblib >= 0.12.3, < 0.13.0",  # Could be made optional for a leaner test framework
 ]
 
 [project.urls]
@@ -52,7 +52,7 @@ repl = [
 [dependency-groups]
 dev = [
   "mypy >= 2.4.1",
-  "ruff >= 0.17.3",
+  "ruff >= 0.17.6",
 ]
 doc = [
   "sphinx_rtd_theme >= 3.1.0",
@@ -61,14 +61,14 @@ doc = [
 test = [
   "pytest-cov >= 7.1.0",
   "pytest >= 9.2.0",
-  "tox-gh >= 1.9.1",
-  "tox-uv >= 1.37.3",
-  "tox >= 4.67.7",
+  "tox-gh >= 1.9.4",
+  "tox-uv >= 1.37.10",
+  "tox >= 4.67.19",
   { include-group = "dev" },
 ]
 
 [build-system]
-requires = ["uv_build>=0.13.7,<0.14"]
+requires = ["uv_build>=0.13.12,<0.14"]
 build-backend = "uv_build"
 
 [tool.coverage.paths]
