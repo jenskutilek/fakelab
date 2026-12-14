@@ -43,35 +43,41 @@ def autohint_glyph(glyph: "Glyph", master_index: int = 0) -> None:
     Args:
         glyph (Glyph): The FLS5 glyph.
     """
-    glyph.replace_table.clean()
-
     if glyph.parent is None:
         raise ValueError(
             f"Can't calculate hint replacements for a glyph witout a font: {glyph.name}"
         )
     # Calculate hint masks
 
-    # Initialize the hinter
-    options = fake_HintOptions()
-    dr = build_dict_record(glyph.parent)
-    glyphHinter.initialize(options, dictRecord=dr)
+    # Initialize the Adobe hinter
+    glyphHinter.initialize(fake_HintOptions(), build_dict_record(glyph.parent))
 
-    # Build glyph data in a format the hinter understands
+    # Build glyph data in a format the Adobe hinter understands
     glyph_data = glyphData(roundCoords=False, name=glyph.name)
     glyph.fake_draw(glyph_data, master_index)
 
     # The original glyph_data object is modified after .hint()
     glyphHinter.hint(glyph.name, glyphTuple=(glyph_data,), fdKey=(0, 0))
 
-    # Clear existing hints and links and add auto-generated hints
+    # Clear existing hints and links
+    glyph.replace_table.clean()
+
+    # ... horizontal
+
     glyph.hlinks.clean()
     glyph.hhints.clean()
+
+    # Add auto-generated horizontal hints
     for y0, y1 in glyph_data.hstems:
         hint = Hint(y0, y1 - y0)
         glyph.hhints.append(hint)
 
+    # ... vertical
+
     glyph.vlinks.clean()
     glyph.vhints.clean()
+
+    # Add auto-generated vertical hints
     for x0, x1 in glyph_data.vstems:
         hint = Hint(x0, x1 - x0)
         glyph.vhints.append(hint)
